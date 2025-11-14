@@ -10,6 +10,20 @@ Rails.application.routes.draw do
   # get "manifest" => "rails/pwa#manifest", as: :pwa_manifest
   # get "service-worker" => "rails/pwa#service_worker", as: :pwa_service_worker
 
-  # Defines the root path route ("/")
-  # root "posts#index"
+  namespace :platform_admin do
+    root to: "home#index"
+    resources :companies
+    # Use Devise sessions controller inside namespace for platform admin login flow
+    devise_scope :company do
+      get "sign_in", to: "sessions#new", as: :new_company_session
+      post "sign_in", to: "sessions#create", as: :company_session
+      delete "sign_out", to: "sessions#destroy", as: :destroy_company_session
+    end
+  end
+
+  # Mount platform admin at /platform_admin
+  get "/platform_admin", to: redirect("/platform_admin")
+
+  # Root path shows current tenant or a message when none
+  root to: "home#index"
 end

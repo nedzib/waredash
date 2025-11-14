@@ -1,0 +1,4 @@
+<h1>Company <%= @company.subdomain %></h1>
+<p>Email: <%= @company.email %></p>
+<p>Platform admin: <%= @company.platform_admin? %></p>
+<%= link_to 'Volver', platform_admin_companies_path %>

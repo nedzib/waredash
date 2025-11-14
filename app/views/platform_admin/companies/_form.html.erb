@@ -1,0 +1,25 @@
+<%= form_with model: company, url: company.persisted? ? platform_admin_company_path(company) : platform_admin_companies_path do |f| %>
+  <div>
+    <%= f.label :email %>
+    <%= f.email_field :email %>
+  </div>
+  <div>
+    <%= f.label :subdomain %>
+    <%= f.text_field :subdomain %>
+  </div>
+  <div>
+    <%= f.label :password %>
+    <%= f.password_field :password %>
+  </div>
+  <div>
+    <%= f.label :password_confirmation %>
+    <%= f.password_field :password_confirmation %>
+  </div>
+  <div>
+    <%= f.label :platform_admin %>
+    <%= f.check_box :platform_admin %>
+  </div>
+  <div>
+    <%= f.submit %>
+  </div>
+<% end %>

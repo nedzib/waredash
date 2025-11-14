@@ -1,0 +1,7 @@
+<div style="padding: 2rem;">
+  <% if @current_tenant.present? && @current_tenant != 'public' %>
+    <h1>Tenant actual: <%= @current_tenant %></h1>
+  <% else %>
+    <h1>No hay tenant activo</h1>
+  <% end %>
+</div>

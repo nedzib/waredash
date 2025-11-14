@@ -32,6 +32,8 @@ class Company < ApplicationRecord
 
   after_create :create_tenant_schema
 
+  scope :platform_admins, -> { where(platform_admin: true) }
+
   private
 
   def create_tenant_schema

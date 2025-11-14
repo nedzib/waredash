@@ -1,0 +1,12 @@
+<h1>Administración de Plataforma</h1>
+<% if company_signed_in? %>
+  <p>Has ingresado como: <%= current_company.email %></p>
+  <% if current_company.platform_admin? %>
+    <%= link_to 'Gestionar Companies', platform_admin_companies_path %>
+  <% else %>
+    <p>No tienes permisos de administrador de plataforma.</p>
+  <% end %>
+  <%= link_to 'Cerrar sesión', destroy_company_session_path, method: :delete %>
+<% else %>
+  <%= link_to 'Iniciar sesión', new_company_session_path %>
+<% end %>

@@ -1,0 +1,33 @@
+<h1>Companies</h1>
+<div style="margin-bottom: 1rem;">
+  <% if company_signed_in? %>
+    <%= button_to 'Cerrar sesión', platform_admin_destroy_company_session_path, method: :delete, data: { confirm: '¿Cerrar sesión?' }, class: 'btn' %>
+  <% end %>
+  <%= link_to 'Nueva Company', new_platform_admin_company_path, class: 'btn', style: 'margin-left: 0.5rem;' %>
+</div>
+<table>
+  <thead>
+    <tr>
+      <th>ID</th>
+      <th>Subdomain</th>
+      <th>Email</th>
+      <th>Platform Admin</th>
+      <th></th>
+    </tr>
+  </thead>
+  <tbody>
+    <% @companies.each do |c| %>
+      <tr>
+        <td><%= c.id %></td>
+        <td><%= c.subdomain %></td>
+        <td><%= c.email %></td>
+        <td><%= c.platform_admin? %></td>
+        <td>
+          <%= link_to 'Ver', platform_admin_company_path(c) %> |
+          <%= link_to 'Editar', edit_platform_admin_company_path(c) %> |
+          <%= link_to 'Eliminar', platform_admin_company_path(c), method: :delete, data: { confirm: '¿Eliminar?' } %>
+        </td>
+      </tr>
+    <% end %>
+  </tbody>
+</table>
